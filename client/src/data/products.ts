@@ -1,0 +1,352 @@
+import type { Product, ProductCategory, ProductFiltersState, ProductSortOption } from '../types/product';
+
+const now = '2026-08-17T00:00:00.000Z';
+
+export const products: Product[] = [
+  {
+    id: 'p-001',
+    name: 'Ivory Embroidered Kurta Set',
+    slug: 'ivory-embroidered-kurta-set',
+    description: 'A softly tailored kurta set with tonal embroidery, made for festive lunches and family gatherings.',
+    price: 4299,
+    salePrice: 3499,
+    category: 'women',
+    subcategory: 'Kurta Sets',
+    brand: 'VAStra',
+    gender: 'women',
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Ivory', 'Gold'],
+    images: [
+      'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
+    stock: 18,
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    tags: ['festive', 'embroidered', 'kurta', 'women'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-002',
+    name: 'Terracotta Silk Saree',
+    slug: 'terracotta-silk-saree',
+    description: 'A graceful saree in earthy terracotta with a subtle woven border and fluid drape.',
+    price: 6999,
+    salePrice: 5599,
+    category: 'women',
+    subcategory: 'Sarees',
+    brand: 'VAStra',
+    gender: 'women',
+    sizes: ['Free Size'],
+    colors: ['Terracotta', 'Gold'],
+    images: [
+      'https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=900&q=85',
+    stock: 11,
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    tags: ['saree', 'silk', 'festive', 'wedding'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-003',
+    name: 'Charcoal Linen Bandhgala',
+    slug: 'charcoal-linen-bandhgala',
+    description: 'A modern bandhgala jacket cut in breathable linen for refined occasion dressing.',
+    price: 5499,
+    category: 'men',
+    subcategory: 'Jackets',
+    brand: 'VAStra',
+    gender: 'men',
+    sizes: ['M', 'L', 'XL', 'XXL'],
+    colors: ['Charcoal', 'Black'],
+    images: [
+      'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85',
+    stock: 15,
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    tags: ['bandhgala', 'linen', 'occasion', 'men'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-004',
+    name: 'White Cotton Kurta',
+    slug: 'white-cotton-kurta',
+    description: 'A crisp cotton kurta with a clean placket and relaxed everyday fit.',
+    price: 1999,
+    salePrice: 1599,
+    category: 'men',
+    subcategory: 'Kurtas',
+    brand: 'VAStra',
+    gender: 'men',
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['White', 'Ivory'],
+    images: [
+      'https://images.unsplash.com/photo-1598032895397-b9472444bf93?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1598032895397-b9472444bf93?auto=format&fit=crop&w=900&q=85',
+    stock: 32,
+    featured: false,
+    newArrival: false,
+    bestseller: true,
+    tags: ['cotton', 'kurta', 'everyday', 'men'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-005',
+    name: 'Marigold Lehenga Set',
+    slug: 'marigold-lehenga-set',
+    description: 'A festive lehenga set with warm color, elegant flare, and a lightweight dupatta.',
+    price: 8999,
+    salePrice: 7499,
+    category: 'women',
+    subcategory: 'Lehengas',
+    brand: 'VAStra',
+    gender: 'women',
+    sizes: ['S', 'M', 'L'],
+    colors: ['Yellow', 'Gold'],
+    images: [
+      'https://images.unsplash.com/photo-1585488434465-256a72d0d20b?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1585488434465-256a72d0d20b?auto=format&fit=crop&w=900&q=85',
+    stock: 7,
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    tags: ['lehenga', 'festive', 'wedding', 'women'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-006',
+    name: 'Kids Printed Kurta Set',
+    slug: 'kids-printed-kurta-set',
+    description: 'Soft cotton occasionwear with playful print details and easy movement.',
+    price: 1799,
+    category: 'kids',
+    subcategory: 'Kurta Sets',
+    brand: 'VAStra',
+    gender: 'kids',
+    sizes: ['2-3Y', '4-5Y', '6-7Y', '8-9Y'],
+    colors: ['Blue', 'White'],
+    images: [
+      'https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=900&q=85',
+    stock: 24,
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    tags: ['kids', 'cotton', 'kurta', 'festive'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-007',
+    name: 'Block Print Cushion Pair',
+    slug: 'block-print-cushion-pair',
+    description: 'A pair of hand-block inspired cotton cushion covers for warm, layered homes.',
+    price: 1299,
+    salePrice: 999,
+    category: 'home',
+    subcategory: 'Soft Furnishing',
+    brand: 'VAStra Home',
+    gender: 'home',
+    sizes: ['16 x 16'],
+    colors: ['Indigo', 'Ivory'],
+    images: [
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85',
+    stock: 40,
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    tags: ['home', 'cushion', 'block print', 'decor'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-008',
+    name: 'Handloom Table Runner',
+    slug: 'handloom-table-runner',
+    description: 'A textured table runner with a quiet woven pattern for festive and everyday tables.',
+    price: 1499,
+    category: 'home',
+    subcategory: 'Dining',
+    brand: 'VAStra Home',
+    gender: 'home',
+    sizes: ['72 in'],
+    colors: ['Natural', 'Rust'],
+    images: [
+      'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=900&q=85',
+    stock: 28,
+    featured: false,
+    newArrival: false,
+    bestseller: true,
+    tags: ['home', 'dining', 'handloom', 'festive'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-009',
+    name: 'Burgundy Chanderi Dupatta',
+    slug: 'burgundy-chanderi-dupatta',
+    description: 'A light Chanderi dupatta that adds rich color and soft shine to everyday sets.',
+    price: 2299,
+    category: 'women',
+    subcategory: 'Dupattas',
+    brand: 'VAStra',
+    gender: 'women',
+    sizes: ['Free Size'],
+    colors: ['Burgundy'],
+    images: [
+      'https://images.unsplash.com/photo-1603344797033-f0f4f587ab60?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1603344797033-f0f4f587ab60?auto=format&fit=crop&w=900&q=85',
+    stock: 17,
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    tags: ['dupatta', 'chanderi', 'burgundy', 'women'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-010',
+    name: 'Navy Nehru Waistcoat',
+    slug: 'navy-nehru-waistcoat',
+    description: 'A versatile waistcoat with a sharp neckline, made to pair with kurtas and shirts.',
+    price: 3299,
+    salePrice: 2799,
+    category: 'men',
+    subcategory: 'Waistcoats',
+    brand: 'VAStra',
+    gender: 'men',
+    sizes: ['M', 'L', 'XL'],
+    colors: ['Navy'],
+    images: [
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85',
+    stock: 20,
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    tags: ['nehru', 'waistcoat', 'men', 'occasion'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-011',
+    name: 'Girls Floral Anarkali',
+    slug: 'girls-floral-anarkali',
+    description: 'A bright, comfortable Anarkali for celebrations, birthdays, and family functions.',
+    price: 2499,
+    category: 'kids',
+    subcategory: 'Dresses',
+    brand: 'VAStra',
+    gender: 'kids',
+    sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'],
+    colors: ['Pink', 'Mint'],
+    images: [
+      'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&q=85',
+    stock: 13,
+    featured: false,
+    newArrival: false,
+    bestseller: true,
+    tags: ['kids', 'anarkali', 'floral', 'festive'],
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'p-012',
+    name: 'Woven Cotton Throw',
+    slug: 'woven-cotton-throw',
+    description: 'A soft woven throw for bedrooms, reading corners, and layered living rooms.',
+    price: 2699,
+    salePrice: 2199,
+    category: 'home',
+    subcategory: 'Soft Furnishing',
+    brand: 'VAStra Home',
+    gender: 'home',
+    sizes: ['50 x 60'],
+    colors: ['Rust', 'Natural'],
+    images: [
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1200&q=85',
+    ],
+    thumbnail: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+    stock: 19,
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    tags: ['home', 'throw', 'cotton', 'decor'],
+    createdAt: now,
+    updatedAt: now,
+  },
+];
+
+export const categories: ProductCategory[] = ['men', 'women', 'kids', 'home'];
+
+export function formatPrice(value: number) {
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
+}
+
+export function getDiscount(product: Product) {
+  if (!product.salePrice) return 0;
+  return Math.round(((product.price - product.salePrice) / product.price) * 100);
+}
+
+export function getProductBySlug(slug?: string) {
+  return products.find((product) => product.slug === slug);
+}
+
+export function getFilteredProducts(filters: ProductFiltersState, sort: ProductSortOption) {
+  const normalizedQuery = filters.query.trim().toLowerCase();
+  const filtered = products.filter((product) => {
+    const matchesQuery = !normalizedQuery || [product.name, product.category, product.subcategory, ...product.tags].some((value) => value.toLowerCase().includes(normalizedQuery));
+    const matchesCategory = filters.category === 'all' || product.category === filters.category;
+    const matchesPrice = (product.salePrice || product.price) <= filters.maxPrice;
+    const matchesSize = filters.sizes.length === 0 || filters.sizes.some((size) => product.sizes.includes(size));
+    const matchesColor = filters.colors.length === 0 || filters.colors.some((color) => product.colors.includes(color));
+
+    return matchesQuery && matchesCategory && matchesPrice && matchesSize && matchesColor;
+  });
+
+  return filtered.sort((first, second) => {
+    const firstPrice = first.salePrice || first.price;
+    const secondPrice = second.salePrice || second.price;
+
+    if (sort === 'newest') return Number(second.newArrival) - Number(first.newArrival);
+    if (sort === 'price-low') return firstPrice - secondPrice;
+    if (sort === 'price-high') return secondPrice - firstPrice;
+    if (sort === 'discount') return getDiscount(second) - getDiscount(first);
+    return Number(second.featured) - Number(first.featured);
+  });
+}
